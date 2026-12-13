@@ -8,7 +8,7 @@ use crate::frame::{Compression, FLAG_TEXT, Frame, FrameError, overhead};
 use crate::lt;
 use crate::qr::Preset;
 
-/// The block size QRShare's sender asks for by default.
+/// The block size QRSharix's sender asks for by default.
 pub const DEFAULT_BLOCK_SIZE: usize = 250;
 
 /// Why a transfer cannot be made or rebuilt.
@@ -63,7 +63,7 @@ pub fn compress(content: &[u8]) -> (Vec<u8>, Compression) {
     }
 }
 
-/// The block size QRShare picks (SEND-001): the requested size, at most the
+/// The block size QRSharix picks (SEND-001): the requested size, at most the
 /// capacity left by the frame overhead, halved under two source blocks.
 #[must_use]
 pub fn block_size(requested: usize, capacity: usize, filename_len: usize, compressed_len: usize) -> usize {

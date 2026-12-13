@@ -1,13 +1,13 @@
-//! Compatibility with QRShare's TypeScript implementation (COMPAT-001, COMPAT-002).
-//! The vectors were produced by `tests/compat/qrshare.ts vectors` from QRShare.
+//! Compatibility with QRSharix's TypeScript implementation (COMPAT-001, COMPAT-002).
+//! The vectors were produced by `tests/compat/qrsharix.ts vectors` from QRSharix.
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_possible_truncation)]
 
-use qrshare_core::{Receiver, Sender, lt};
+use qrsharix_core::{Receiver, Sender, lt};
 use serde_json::Value;
 
 fn vectors() -> Value {
-    serde_json::from_str(include_str!("vectors/qrshare.json")).unwrap()
+    serde_json::from_str(include_str!("vectors/qrsharix.json")).unwrap()
 }
 
 fn unhex(s: &str) -> Vec<u8> {
@@ -22,9 +22,9 @@ fn hex(bytes: &[u8]) -> String {
     })
 }
 
-/// LT-001, COMPAT-002: the same symbols as QRShare's encoder.
+/// LT-001, COMPAT-002: the same symbols as QRSharix's encoder.
 #[test]
-fn lt_symbols_equal_qrshare() {
+fn lt_symbols_equal_the_app() {
     for case in vectors()["lt"].as_array().unwrap() {
         let data = unhex(case["data"].as_str().unwrap());
         let block_size = usize::try_from(case["blockSize"].as_u64().unwrap()).unwrap();
@@ -41,9 +41,9 @@ fn lt_symbols_equal_qrshare() {
     }
 }
 
-/// RECV-001, COMPAT-002: frames made by QRShare, a third dropped, rebuild.
+/// RECV-001, COMPAT-002: frames made by QRSharix, a third dropped, rebuild.
 #[test]
-fn receiver_rebuilds_qrshare_frames() {
+fn receiver_rebuilds_app_frames() {
     let v = vectors();
     let content = unhex(v["transfer"]["content"].as_str().unwrap());
     let mut receiver = Receiver::new(1 << 20);
@@ -60,31 +60,32 @@ fn receiver_rebuilds_qrshare_frames() {
     assert!(got.is_text);
 }
 
-/// The frames `qrshare.ts decode` reads: every other one dropped.
+/// The frames `qrsharix.ts decode` reads: every other one dropped.
 fn rust_frames(content: &[u8]) -> Vec<String> {
-    let sender = Sender::new(content, "hardware.json", false, qrshare_core::Preset::Balanced, 250).unwrap();
+    let sender = Sender::new(content, "hardware.json", false, qrsharix_core::Preset::Balanced, 250).unwrap();
     let k = u32::try_from(sender.source_block_count()).unwrap();
     (0..k * 4).filter(|i| i % 2 == 0).map(|i| hex(&sender.frame_bytes(i))).collect()
 }
 
-/// COMPAT-001: QRShare's TypeScript decoder rebuilds the library's frames.
-/// Runs where `QRSHARE_DIR` names a QRShare checkout with its dependencies
+/// COMPAT-001: QRSharix's TypeScript decoder rebuilds the library's frames.
+/// Runs where `QRSHARIX_APP_DIR` names a QRSharix checkout with its dependencies
 /// installed and `bun` is on the PATH; skipped otherwise.
 #[test]
-fn qrshare_decodes_rust_frames() {
-    let Ok(dir) = std::env::var("QRSHARE_DIR") else {
-        eprintln!("QRSHARE_DIR unset: skipped");
+fn app_decodes_rust_frames() {
+    let Ok(dir) = std::env::var("QRSHARIX_APP_DIR") else {
+        eprintln!("QRSHARIX_APP_DIR unset: skipped");
         return;
     };
     let content: Vec<u8> = (0..20_000u32).map(|i| u8::try_from((i * 7919) % 251).unwrap()).collect();
-    let scratch = std::path::Path::new(&dir).join(".qrshare-core-compat");
+    let scratch = std::path::Path::new(&dir).join(".qrsharix-core-compat");
     std::fs::create_dir_all(&scratch).unwrap();
     let frames = scratch.join("frames.json");
     std::fs::write(&frames, serde_json::to_string(&rust_frames(&content)).unwrap()).unwrap();
-    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/compat/qrshare.ts"), scratch.join("qrshare.ts")).unwrap();
+    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/compat/qrsharix.ts"), scratch.join("qrsharix.ts"))
+        .unwrap();
     let output = std::process::Command::new("bun")
         .current_dir(&dir)
-        .args(["run", ".qrshare-core-compat/qrshare.ts", "decode"])
+        .args(["run", ".qrsharix-core-compat/qrsharix.ts", "decode"])
         .arg(&frames)
         .output()
         .unwrap();

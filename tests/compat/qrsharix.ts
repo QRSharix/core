@@ -1,6 +1,6 @@
-// Run from a QRShare checkout (bun resolves "@/" there):
-//   bun run tests/compat/qrshare.ts vectors > tests/vectors/qrshare.json
-//   bun run tests/compat/qrshare.ts decode FRAMES.json
+// Run from a QRSharix checkout (bun resolves "@/" there):
+//   bun run tests/compat/qrsharix.ts vectors > tests/vectors/qrsharix.json
+//   bun run tests/compat/qrsharix.ts decode FRAMES.json
 // COMPAT-001, COMPAT-002.
 import { LTFountainEncoder, LTFountainDecoder } from "@/codec/lt-adapter";
 import { compress, decompress } from "@/compression/compression";
@@ -31,7 +31,7 @@ function vectors() {
     for (const id of [0, 1, 2, 3, 10, 99, 1000, 65536, 3000000, 5000000]) symbols.push([id, hex(enc.encode(id))]);
     lt.push({ data: hex(data), blockSize, symbols });
   }
-  // A whole transfer as QRShare's sender makes it (text, deflated).
+  // A whole transfer as QRSharix's sender makes it (text, deflated).
   const content = new TextEncoder().encode("Ductilix hardware report\n".repeat(200));
   const c = compress(content);
   const blockSize = 120;

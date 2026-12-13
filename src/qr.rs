@@ -3,19 +3,19 @@
 use qrcode::bits::Bits;
 use qrcode::{Color, EcLevel, QrCode, Version};
 
-/// QRShare's encoding presets.
+/// QRSharix's encoding presets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Preset {
     /// Correction L, up to version 25.
     HighSpeed,
-    /// Correction M, up to version 20 (QRShare's default).
+    /// Correction M, up to version 20 (QRSharix's default).
     #[default]
     Balanced,
     /// Correction Q, up to version 15.
     HighReliability,
 }
 
-/// Byte-mode capacity per version (ISO 18004 table 7), as QRShare's table.
+/// Byte-mode capacity per version (ISO 18004 table 7), as QRSharix's table.
 const CAPACITY_L: [usize; 41] = [
     0, 17, 32, 53, 78, 106, 134, 154, 192, 230, 271, 321, 367, 425, 458, 520, 586, 644, 718, 792, 858, 929, 1003, 1091,
     1171, 1273, 1367, 1465, 1528, 1628, 1732, 1840, 1952, 2068, 2188, 2303, 2431, 2563, 2699, 2809, 2953,

@@ -1,5 +1,5 @@
-//! QRShare's core in Rust: air-gapped transfer by animated QR codes with an
-//! LT fountain code, wire-compatible with the QRShare web app (frame protocol
+//! QRSharix's core in Rust: air-gapped transfer by animated QR codes with an
+//! LT fountain code, wire-compatible with the QRSharix web app (frame protocol
 //! version 3). See the specification repository for the requirements.
 
 pub mod frame;

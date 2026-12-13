@@ -1,6 +1,6 @@
-//! QRShare's LT fountain code (LT-001, LT-002).
+//! QRSharix's LT fountain code (LT-001, LT-002).
 //!
-//! Every step reproduces QRShare's `lt-adapter.ts` bit for bit: its 32-bit
+//! Every step reproduces QRSharix's `lt-adapter.ts` bit for bit: its 32-bit
 //! generator, its robust soliton distribution computed in double precision
 //! with the fdlibm logarithm JavaScript engines use, and its block choice.
 
@@ -8,7 +8,7 @@ use std::collections::HashSet;
 
 const TWO_POW_32: f64 = 4_294_967_296.0;
 
-/// QRShare's seeded 32-bit generator.
+/// QRSharix's seeded 32-bit generator.
 struct Prng {
     s0: u32,
     s1: u32,
@@ -39,7 +39,7 @@ impl Prng {
 }
 
 /// `baseSeed ^ (symbolId * 2654435761)` as JavaScript computes it: a double
-/// product, then `ToInt32` (exact below 2^53, rounded above, as in QRShare).
+/// product, then `ToInt32` (exact below 2^53, rounded above, as in QRSharix).
 #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_precision_loss)]
 fn seed_of(symbol: u64) -> u32 {
     let product = symbol as f64 * 2_654_435_761.0;

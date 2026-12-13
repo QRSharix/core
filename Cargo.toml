@@ -1,6 +1,6 @@
 [package]
-name = "qrshare-core"
-description = "QRShare's air-gapped animated-QR transfer (frame protocol v3, LT fountain code), in Rust"
+name = "qrsharix-core"
+description = "QRSharix's air-gapped animated-QR transfer (frame protocol v3, LT fountain code), in Rust"
 license = "BSD-3-Clause"
 version = "0.1.0"
 edition = "2024"
@@ -19,11 +19,11 @@ crossterm = { version = "0.28", default-features = false, optional = true }
 
 [features]
 default = ["sender"]
-# The terminal sender, `qrshare-send`.
+# The terminal sender, `qrsharix-send`.
 sender = ["dep:crossterm"]
 
 [[bin]]
-name = "qrshare-send"
+name = "qrsharix-send"
 required-features = ["sender"]
 
 [lints.rust]

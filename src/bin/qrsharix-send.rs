@@ -1,19 +1,19 @@
-//! `qrshare-send`: show a file or a text as animated QR codes on a terminal,
-//! for the QRShare web app to receive offline (SEND-003..005).
+//! `qrsharix-send`: show a file or a text as animated QR codes on a terminal,
+//! for the QRSharix web app to receive offline (SEND-003..005).
 
 use std::io::{Read, Write};
 use std::path::Path;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use qrshare_core::qr::{self, Preset};
-use qrshare_core::{DEFAULT_BLOCK_SIZE, Sender};
+use qrsharix_core::qr::{self, Preset};
+use qrsharix_core::{DEFAULT_BLOCK_SIZE, Sender};
 
 const USAGE: &str =
-    "Usage: qrshare-send [--text] [--name NAME] [--preset speed|balanced|reliability] [--fps N] [--block-size N] FILE|-
+    "Usage: qrsharix-send [--text] [--name NAME] [--preset speed|balanced|reliability] [--fps N] [--block-size N] FILE|-
 
-Shows FILE (or standard input) as animated QR codes in QRShare's frame
-protocol v3, for the QRShare web app to receive offline. Ctrl-C stops.";
+Shows FILE (or standard input) as animated QR codes in QRSharix's frame
+protocol v3, for the QRSharix web app to receive offline. Ctrl-C stops.";
 
 struct Options {
     path: String,
@@ -106,7 +106,7 @@ fn run(options: &Options) -> Result<(), String> {
         let matrix =
             qr::render(&bytes, options.preset.ec_level(), version).ok_or("a frame does not fit its QR code")?;
         let mut screen = format!(
-            "\x1b[H\x1b[0mQRShare v3 — {} ({} bytes, {} blocks) — frame {}\x1b[K\r\nSHA-256 {}\x1b[K\r\nCtrl-C to stop\x1b[K\r\n",
+            "\x1b[H\x1b[0mQRSharix v3 — {} ({} bytes, {} blocks) — frame {}\x1b[K\r\nSHA-256 {}\x1b[K\r\nCtrl-C to stop\x1b[K\r\n",
             if name.is_empty() { "text" } else { &name },
             meta.file_size,
             sender.source_block_count(),
@@ -132,7 +132,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(message) => {
-            eprintln!("qrshare-send: {message}\n\n{USAGE}");
+            eprintln!("qrsharix-send: {message}\n\n{USAGE}");
             ExitCode::from(2)
         }
     }

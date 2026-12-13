@@ -1,4 +1,4 @@
-//! QRShare's frame protocol, version 3 (FRAME-001..003).
+//! QRSharix's frame protocol, version 3 (FRAME-001..003).
 
 use std::fmt;
 
@@ -6,7 +6,7 @@ use std::fmt;
 pub const PROTOCOL_VERSION: u8 = 3;
 /// Flag bit 0: the content is text.
 pub const FLAG_TEXT: u8 = 0x01;
-/// Flag bit 1: the symbols are Wirehair's (QRShare's audio transport only).
+/// Flag bit 1: the symbols are Wirehair's (QRSharix's audio transport only).
 pub const FLAG_WIREHAIR: u8 = 0x02;
 /// Size of the base header.
 pub const BASE_HEADER_SIZE: usize = 19;

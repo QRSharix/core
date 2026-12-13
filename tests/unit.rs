@@ -2,10 +2,10 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_possible_truncation)]
 
-use qrshare_core::frame::{self, Compression, Frame, FrameError};
-use qrshare_core::qr::{self, Preset};
-use qrshare_core::transfer::{self, block_size};
-use qrshare_core::{Receiver, Sender, TransferError};
+use qrsharix_core::frame::{self, Compression, Frame, FrameError};
+use qrsharix_core::qr::{self, Preset};
+use qrsharix_core::transfer::{self, block_size};
+use qrsharix_core::{Receiver, Sender, TransferError};
 
 fn sample() -> Frame {
     Frame {
@@ -79,7 +79,7 @@ fn compression_choice() {
     assert_eq!(transfer::compress(&[0x5a]).1, Compression::None);
 }
 
-/// SEND-001: QRShare's block size rule.
+/// SEND-001: QRSharix's block size rule.
 #[test]
 fn block_size_rule() {
     // Balanced (666 bytes) leaves 666 - 57 - 4 for the name "a.js".
@@ -163,7 +163,7 @@ fn qr_byte_mode_round_trip() {
 /// SEND-004: the terminal drawing has the quiet zone and half the rows.
 #[test]
 fn terminal_drawing() {
-    let matrix = qr::render(b"QRShare", Preset::Balanced.ec_level(), 1).unwrap();
+    let matrix = qr::render(b"QRSharix", Preset::Balanced.ec_level(), 1).unwrap();
     let lines = qr::terminal_lines(&matrix);
     assert_eq!(lines.len(), (21 + 8usize).div_ceil(2));
     assert_eq!(lines[0].matches('▀').count(), 29);
