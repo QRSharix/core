@@ -1,12 +1,12 @@
 # QRShare core
 
-[QRShare](https://github.com/s-celles/QRShare)'s air-gapped transfer by
+[QRShare](https://qrsharix.github.io/) ([source](https://github.com/QRSharix/qrsharix.github.io))'s air-gapped transfer by
 animated QR codes, in Rust: frame protocol version 3, the LT fountain code
 (symbols identical to QRShare's), raw DEFLATE, SHA-256, QR rendering in byte
 mode, a receiver library, and `qrshare-send`, a sender for terminals and
 consoles. The QRShare web app receives what it sends, offline, on a phone.
 
-Requirements: [QRShare/specification](https://git.intra.local.sebastien.celles.net/QRShare/specification).
+Requirements: [QRSharix/specification](https://git.intra.local.sebastien.celles.net/QRSharix/specification) (mirrored to [GitHub](https://github.com/QRSharix/specification)).
 
 ```sh
 qrshare-send report.json                 # a file

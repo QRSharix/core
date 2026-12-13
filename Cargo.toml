@@ -5,7 +5,7 @@ license = "BSD-3-Clause"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-repository = "ssh://git@git.intra.local.sebastien.celles.net:7022/QRShare/core.git"
+repository = "ssh://git@git.intra.local.sebastien.celles.net:7022/QRSharix/core.git"
 publish = false
 
 [dependencies]
